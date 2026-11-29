@@ -16,6 +16,11 @@ public class MovieService{
     }
 
     public Movie addMovie(Movie movie) {
+
+        if (movie.getDurationMinutes() == null || movie.getDurationMinutes() >= 200) {
+            throw new IllegalArgumentException("Movie duration must be less than 200 minutes");
+        }
+
         return movieRepository.save(movie);
     }
 
