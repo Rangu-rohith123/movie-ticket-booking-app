@@ -27,4 +27,23 @@ public class ShowController {
     public List<Show> getAllShows() {
         return showService.getAllShows();
     }
+
+    @GetMapping("/movie/{movieId}")
+    public List<Show> GetShowByMovieId(@PathVariable  Long movieId){
+
+        return showService.GetShowByMovieId(movieId);
+
+    }
+
+    @GetMapping("/theatre/{theatreId}")
+    public List<Show> GetShowByTheatreId(@PathVariable  Long theatreId){
+
+        return showService.GetShowByTheatreId(theatreId);
+
+    }
+
+
+
+
+
 }

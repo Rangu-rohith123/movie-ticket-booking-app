@@ -40,4 +40,19 @@ public class ShowService {
     public List<Show> getAllShows() {
         return showRepository.findAll();
     }
+
+
+    public List<Show> GetShowByMovieId(Long movieId){
+
+        
+
+        return showRepository.findByMovieId(movieId);
+
+    }
+
+    public List<Show> GetShowByTheatreId(Long theatreId){
+        return showRepository.findByTheatreId(theatreId);
+    }
+
+
 }
