@@ -7,6 +7,7 @@ import movie_ticket_booking_app.repository.MovieRepository;
 import movie_ticket_booking_app.repository.ShowRepository;
 import movie_ticket_booking_app.repository.TheatreRepository;
 import org.springframework.stereotype.Service;
+import movie_ticket_booking_app.dto.ShowRequestDto;
 
 
 import java.util.List;
@@ -25,16 +26,34 @@ public class ShowService {
     }
 
 
+//This is after DTO
+    public Show addShow(ShowRequestDto request) {
+        Movie movie = movieRepository.findById(request.getMovieId())
+                .orElseThrow(() -> new RuntimeException("Movie not found with id: " + request.getMovieId()));
 
-    public Show addShow(Long movieId,Long theatreId, Show show){
-        Movie movie=movieRepository.findById(movieId).orElseThrow(()-> new RuntimeException("Movie not found with id: " + movieId));
-        Theatre theatre=theatreRepository.findById(theatreId).orElseThrow(() -> new RuntimeException("Theatre not found with id: " + theatreId));
+        Theatre theatre = theatreRepository.findById(request.getTheatreId())
+                .orElseThrow(() -> new RuntimeException("Theatre not found with id: " + request.getTheatreId()));
 
+        Show show = new Show();
+        show.setShowTime(request.getShowTime());
+        show.setTicketPrice(request.getTicketPrice());
         show.setMovie(movie);
         show.setTheatre(theatre);
 
         return showRepository.save(show);
     }
+
+
+//this is before DTO
+//    public Show addShow(Long movieId,Long theatreId, Show show){
+//        Movie movie=movieRepository.findById(movieId).orElseThrow(()-> new RuntimeException("Movie not found with id: " + movieId));
+//        Theatre theatre=theatreRepository.findById(theatreId).orElseThrow(() -> new RuntimeException("Theatre not found with id: " + theatreId));
+//
+//        show.setMovie(movie);
+//        show.setTheatre(theatre);
+//
+//        return showRepository.save(show);
+//    }
 
 
     public List<Show> getAllShows() {
@@ -44,7 +63,7 @@ public class ShowService {
 
     public List<Show> GetShowByMovieId(Long movieId){
 
-        
+
 
         return showRepository.findByMovieId(movieId);
 
